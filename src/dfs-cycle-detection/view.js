@@ -2,12 +2,18 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 export const COLORS = {
-  node: 0x5b6b8c,
+  // classic DFS colouring
+  white: 0xf2f4f8, // never visited
+  gray: 0x6f7787, // discovered, still on the DFS stack
+  black: 0x15181f, // finished
+  // node outline rings
+  ring: 0x7d88a3,
+  ringCurrent: 0xffc23d, // node DFS is exploring right now
+  ringCycle: 0xff3b3b, // part of a cycle found so far
+  // edges
   edge: 0x4a5670,
-  active: 0xffc23d, // on the DFS stack (gray in CLRS terms)
-  tree: 0xffd77a,
-  done: 0x3d8bff, // finished (black in CLRS terms)
-  skip: 0x8a93a6,
+  tree: 0xffc23d,
+  skip: 0x30384a,
   cycle: 0xff3b3b,
   ok: 0x2fd27a,
 };
@@ -103,14 +109,18 @@ export class GraphView {
     const spread = 2 + Math.cbrt(n) * 2.2;
 
     labels.forEach((label, i) => {
-      const mat = new THREE.MeshStandardMaterial({ color: COLORS.node, roughness: 0.35, metalness: 0.1 });
+      const mat = new THREE.MeshStandardMaterial({ color: COLORS.white, roughness: 0.35, metalness: 0.1 });
       const mesh = new THREE.Mesh(this.nodeGeo, mat);
+      // outline ring (back faces of a slightly larger sphere) keeps black nodes visible
+      const ring = new THREE.Mesh(this.nodeGeo, new THREE.MeshBasicMaterial({ color: COLORS.ring, side: THREE.BackSide }));
+      ring.scale.setScalar(1.16);
+      mesh.add(ring);
       const pos = new THREE.Vector3().randomDirection().multiplyScalar(Math.random() * spread);
       mesh.position.copy(pos);
       mesh.scale.setScalar(0.001); // pop-in animation
       const sprite = makeLabel(label);
       this.group.add(mesh, sprite);
-      this.nodes.push({ mesh, sprite, pos, vel: new THREE.Vector3(), appear: i * 0.06 });
+      this.nodes.push({ mesh, ring, sprite, pos, vel: new THREE.Vector3(), appear: i * 0.06 });
     });
 
     const pairs = new Set(edges.map((e) => `${e.from}|${e.to}`));
@@ -244,12 +254,18 @@ export class GraphView {
     this.camera.position.copy(sphere.center).addScaledVector(dirv, dist * 1.05);
   }
 
-  setNode(i, color, pulse = false) {
+  setNode(i, color, pulse = false, glow = 0.35) {
     const m = this.nodes[i].mesh.material;
     m.color.setHex(color);
     m.emissive.setHex(color);
-    m.emissiveIntensity = 0.35;
+    m.emissiveIntensity = glow;
     if (pulse) this.pulses.set(this.nodes[i].mesh, 0);
+  }
+
+  setRing(i, color, size = 1.16) {
+    const r = this.nodes[i].ring;
+    r.material.color.setHex(color);
+    r.scale.setScalar(size);
   }
 
   setEdge(id, color, thick = 1) {

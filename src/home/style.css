@@ -54,6 +54,8 @@ footer { text-align: center; color: #5c6585; font-size: 12.5px; margin-top: 56px
 .nl { fill: #0a0e1f; font: 700 11px Inter, sans-serif; text-anchor: middle; pointer-events: none; }
 .cap { fill: #8790b0; font: 11px 'JetBrains Mono', monospace; text-anchor: middle; }
 
+.dfs .nl { fill: #fff; paint-order: stroke; stroke: #0a0e1f; stroke-width: 3px; }
+
 /* SCC card */
 .scc .n.hot { fill: #ff3b5c; animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .scc .n.hot2 { fill: #ff9f1c; animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -61,15 +63,15 @@ footer { text-align: center; color: #5c6585; font-size: 12.5px; margin-top: 56px
 .scc .e.hot { stroke: #ff3b5c; stroke-dasharray: 6 5; animation: flow 1s linear infinite; }
 .scc .halo { animation: breathe 2.4s ease-in-out infinite; }
 
-/* DFS card: 6s loop — visit (yellow) → finish → final red / green */
-.dfs .n.visit { animation: visit-green 7s ease infinite both; }
+/* DFS card: 7s loop — white → gray (on stack) → black (finished) → final red / green */
+.dfs .n.visit { stroke: #7d88a3; animation: visit-green 7s ease infinite both; }
 .dfs .n.visit.end-red { animation-name: visit-red; }
 .dfs .e.tree { animation: tree-green 7s ease infinite both; }
 .dfs .e.tree.end-red { animation-name: tree-red; }
 .dfs .e.back { stroke: #ff3b5c; stroke-width: 2.5; stroke-dasharray: 5 4; animation: back 7s ease infinite both; }
 
-@keyframes visit-green { 0% { fill: #5b6b8c } 6%, 40% { fill: #ffc23d } 48%, 60% { fill: #3d8bff } 68%, 92% { fill: #2fd27a } 100% { fill: #5b6b8c } }
-@keyframes visit-red   { 0% { fill: #5b6b8c } 6%, 40% { fill: #ffc23d } 48%, 60% { fill: #ff3b5c } 68%, 92% { fill: #ff3b5c } 100% { fill: #5b6b8c } }
+@keyframes visit-green { 0% { fill: #f2f4f8 } 6%, 40% { fill: #6f7787 } 48%, 60% { fill: #15181f } 68%, 92% { fill: #2fd27a } 100% { fill: #f2f4f8 } }
+@keyframes visit-red   { 0% { fill: #f2f4f8 } 6%, 40% { fill: #6f7787 } 48%, 60% { fill: #15181f } 68%, 92% { fill: #ff3b5c } 100% { fill: #f2f4f8 } }
 @keyframes tree-green  { 0% { stroke: #3c4766 } 6%, 60% { stroke: #ffd77a } 68%, 92% { stroke: #2fd27a } 100% { stroke: #3c4766 } }
 @keyframes tree-red    { 0% { stroke: #3c4766 } 6%, 40% { stroke: #ffd77a } 48%, 92% { stroke: #ff3b5c } 100% { stroke: #3c4766 } }
 @keyframes back        { 0% { opacity: 0 } 5%, 92% { opacity: 1 } 100% { opacity: 0 } }

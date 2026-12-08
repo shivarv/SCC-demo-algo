@@ -19,6 +19,7 @@
 
       <div class="row">
         <label class="check"><input type="checkbox" id="directed" checked /> Directed</label>
+        <label class="check"><input type="checkbox" id="stepMode" /> Step-by-step</label>
         <label class="check"><input type="checkbox" id="rotate" checked /> Auto-rotate</label>
       </div>
 
@@ -28,12 +29,23 @@
         <button id="randomAcyclic">🎲 Random acyclic</button>
       </div>
 
+      <div class="row player">
+        <button id="restart" title="Back to step 0">⏮</button>
+        <button id="prev" title="Previous step (←)">◀ Prev</button>
+        <button id="play" title="Play / pause (space)">❚❚ Pause</button>
+        <button id="next" title="Next step (→)">Next ▶</button>
+        <button id="skip" title="Jump to the result">⏭</button>
+      </div>
       <div class="row">
         <label class="lbl inline" for="speed">Speed</label>
         <input type="range" id="speed" min="1" max="10" value="4" />
-        <button id="pause">Pause</button>
-        <button id="step">Step</button>
-        <button id="skip">Finish</button>
+        <span id="counter" class="counter"></span>
+      </div>
+
+      <div id="explain" class="explain"></div>
+      <div class="state">
+        <div><span class="lbl">Nodes</span><div id="chips" class="chips"></div></div>
+        <div><span class="lbl">DFS stack</span> <span class="hint">(bottom › top)</span><div id="stack" class="stack"></div></div>
       </div>
 
       <div id="status" class="status"></div>
@@ -41,13 +53,14 @@
     </aside>
 
     <div id="legend">
-      <span><i style="background:#5b6b8c"></i>Unvisited</span>
-      <span><i style="background:#ffc23d"></i>On DFS stack</span>
-      <span><i style="background:#3d8bff"></i>Finished</span>
+      <span><i style="background:#f2f4f8"></i>White · unvisited</span>
+      <span><i style="background:#6f7787"></i>Gray · on stack</span>
+      <span><i style="background:#15181f;box-shadow:0 0 0 1.5px #7d88a3"></i>Black · finished</span>
+      <span><i style="background:transparent;box-shadow:0 0 0 2px #ffc23d"></i>Current node</span>
+      <span><i style="background:#ffc23d;border-radius:2px;height:4px"></i>Tree edge</span>
       <span><i style="background:#ff3b3b"></i>Cycle</span>
       <span><i style="background:#2fd27a"></i>No cycle</span>
     </div>
-
     <script type="module" src="/src/dfs-cycle-detection/main.js"></script>
   </body>
 </html>

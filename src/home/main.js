@@ -17,8 +17,8 @@ const DEMOS = [
     title: 'DFS Cycle Detection',
     tagline: 'Back edges, live in 3D',
     description:
-      'Type an edge list or generate a random graph (with or without cycles). The graph settles into a 3D layout, then depth-first search runs: nodes turn yellow while on the stack and blue when finished. A back edge to a node still on the stack means a cycle. At the end every node and edge on a cycle is red and the rest is green. Works for directed and undirected graphs.',
-    tags: ['DFS', 'Back edges', 'Directed / Undirected', 'three.js'],
+      'Type an edge list or generate a random graph (with or without cycles). The graph settles into a 3D layout, then depth-first search runs with the classic colouring: every node goes white (unvisited) → gray (on the stack) → black (finished). Turn on step-by-step to walk through it one move at a time, forwards and backwards, with an explanation of each step. A back edge to a node still on the stack means a cycle. At the end every node and edge on a cycle is red and the rest is green. Works for directed and undirected graphs.',
+    tags: ['DFS', 'White / Gray / Black', 'Back edges', 'Directed / Undirected', 'three.js'],
     art: dfsArt,
     accent: '#2fd27a',
   },
