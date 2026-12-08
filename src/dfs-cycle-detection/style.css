@@ -23,7 +23,7 @@ h1 { margin: 0; font-size: 17px; letter-spacing: .3px; display: flex; align-item
 .hint { text-transform: none; letter-spacing: 0; color: #6b7690; }
 
 textarea {
-  height: 180px; resize: vertical; width: 100%; padding: 10px;
+  height: 120px; resize: vertical; width: 100%; padding: 10px;
   background: #0b1020; color: #dfe7ff; border: 1px solid #263150; border-radius: 8px;
   font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -70,3 +70,33 @@ button.icon { padding: 4px 10px; font-size: 16px; }
   #panel { width: auto; right: 12px; bottom: auto; max-height: 60vh; }
   body.collapsed #panel { transform: translateY(calc(-100% + 44px)); }
 }
+
+/* ---------- step-by-step ---------- */
+.player button { flex: 1; padding: 7px 6px; }
+.counter { font: 12px ui-monospace, Menlo, monospace; color: #9aa6bf; white-space: nowrap; }
+.explain {
+  padding: 10px 12px; border-radius: 8px; background: #0b1020; border: 1px solid #263150;
+  border-left: 3px solid #ffc23d; font-size: 13.2px; min-height: 64px;
+}
+.c-w { background: #f2f4f8; color: #0b0f19; padding: 0 5px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+.c-g { background: #6f7787; color: #0b0f19; padding: 0 5px; border-radius: 4px; font-weight: 700; font-size: 11.5px; }
+.c-b { background: #15181f; color: #e6ebf5; padding: 0 5px; border-radius: 4px; font-weight: 700; font-size: 11.5px; box-shadow: 0 0 0 1px #7d88a3; }
+.state { display: flex; flex-direction: column; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.chip {
+  min-width: 26px; text-align: center; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 12px;
+  transition: background .2s, color .2s;
+}
+.chip.w { background: #f2f4f8; color: #0b0f19; }
+.chip.g { background: #6f7787; color: #0b0f19; }
+.chip.b { background: #15181f; color: #e6ebf5; box-shadow: 0 0 0 1px #7d88a3; }
+.chip.cyc { box-shadow: 0 0 0 2px #ff3b3b; }
+.chip.red { background: #ff3b3b; color: #fff; }
+.chip.green { background: #2fd27a; color: #0b0f19; }
+.stack { margin-top: 4px; font: 12.5px ui-monospace, Menlo, monospace; min-height: 20px; }
+.stack span { padding: 1px 6px; border-radius: 5px; background: #6f7787; color: #0b0f19; font-weight: 700; }
+.stack span.top { box-shadow: 0 0 0 2px #ffc23d; }
+.stack i { color: #6b7690; margin: 0 4px; font-style: normal; }
+.stack em { color: #6b7690; }
+#log { min-height: 70px; }
+#log li.last { background: rgba(255, 194, 61, .12); border-radius: 4px; }
