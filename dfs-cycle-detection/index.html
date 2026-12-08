@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DFS Cycle Detection — 3D</title>
+  </head>
+  <body>
+    <div id="canvas"></div>
+
+    <aside id="panel">
+      <header>
+        <h1><a class="home-link" href="../" title="All demos">←</a> DFS Cycle Detection</h1>
+        <button id="togglePanel" class="icon" title="Hide / show panel">☰</button>
+      </header>
+
+      <label class="lbl" for="graphInput">Graph edges <span class="hint">(⌘/Ctrl + Enter to run)</span></label>
+      <textarea id="graphInput" spellcheck="false"></textarea>
+
+      <div class="row">
+        <label class="check"><input type="checkbox" id="directed" checked /> Directed</label>
+        <label class="check"><input type="checkbox" id="rotate" checked /> Auto-rotate</label>
+      </div>
+
+      <div class="row buttons">
+        <button id="run" class="primary">Draw &amp; Run</button>
+        <button id="random">🎲 Random</button>
+        <button id="randomAcyclic">🎲 Random acyclic</button>
+      </div>
+
+      <div class="row">
+        <label class="lbl inline" for="speed">Speed</label>
+        <input type="range" id="speed" min="1" max="10" value="4" />
+        <button id="pause">Pause</button>
+        <button id="step">Step</button>
+        <button id="skip">Finish</button>
+      </div>
+
+      <div id="status" class="status"></div>
+      <ol id="log"></ol>
+    </aside>
+
+    <div id="legend">
+      <span><i style="background:#5b6b8c"></i>Unvisited</span>
+      <span><i style="background:#ffc23d"></i>On DFS stack</span>
+      <span><i style="background:#3d8bff"></i>Finished</span>
+      <span><i style="background:#ff3b3b"></i>Cycle</span>
+      <span><i style="background:#2fd27a"></i>No cycle</span>
+    </div>
+
+    <script type="module" src="/src/dfs-cycle-detection/main.js"></script>
+  </body>
+</html>

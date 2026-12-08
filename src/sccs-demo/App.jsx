@@ -154,6 +154,7 @@ export default function App() {
     <div className={`app tab-${mobileTab}${player && step ? ' playing' : ''}`}>
       <header className="topbar">
         <div className="brand">
+          <a className="home-link" href="../" title="All demos">←</a>
           <div className="logo"><span /><span /><span /></div>
           <div>
             <h1>SCCs Demo</h1>
