@@ -3,12 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>SCCs Demo — Dependency Cycles</title>
+    <title>Graph Algorithm Demos — Cycle Detection in 3D</title>
+    <meta name="description" content="Interactive 3D visualisations of graph cycle detection: Tarjan's strongly connected components and DFS back-edge detection." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <canvas id="bg"></canvas>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Interactive · 3D · No backend</div>
+        <h1>Graph Algorithm <span>Demos</span></h1>
+        <p>
+          Watch classic graph algorithms run step by step in three.js. Each demo draws the graph first,
+          animates the algorithm, then highlights exactly where the cycles are.
+        </p>
+      </section>
+      <section id="cards" class="cards"></section>
+      <footer>Built with three.js + Vite · runs entirely in your browser</footer>
+    </main>
+    <script type="module" src="/src/home/main.js"></script>
   </body>
 </html>
